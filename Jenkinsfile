@@ -7,10 +7,15 @@ pipeline {
     }
 
     environment {
-        NODE_API_URL       = 'http://host.docker.internal:5000'
-        PYTHON_API_URL     = 'http://host.docker.internal:8001'
+        NODE_API_URL         = 'http://host.docker.internal:5000'
+        PYTHON_API_URL       = 'http://host.docker.internal:8001'
         COMPOSE_PROJECT_NAME = 'medassist-ci'
-        CI                 = 'true'
+
+        FRONTEND_CONTAINER_NAME = 'medassist-ci-frontend'
+        NODE_CONTAINER_NAME     = 'medassist-ci-node-backend'
+        PYTHON_CONTAINER_NAME   = 'medassist-ci-python-backend'
+
+        CI = 'true'
     }
 
     stages {

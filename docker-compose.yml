@@ -2,7 +2,7 @@ services:
   frontend:
     build:
       context: ./frontend
-    container_name: medassist_frontend
+    container_name: ${FRONTEND_CONTAINER_NAME:-medassist_frontend}
     ports:
       - "3000:3000"
     environment:
@@ -18,7 +18,7 @@ services:
   node-backend:
     build:
       context: ./node-backend
-    container_name: medassist_node_backend
+    container_name: ${NODE_CONTAINER_NAME:-medassist_node_backend}
     ports:
       - "5000:5000"
     env_file:
@@ -31,7 +31,7 @@ services:
   python-backend:
     build:
       context: ./backend
-    container_name: medassist_python_backend
+    container_name: ${PYTHON_CONTAINER_NAME:-medassist_python_backend}
     ports:
       - "8001:8000"
     env_file:
