@@ -34,8 +34,8 @@ function Register() {
   return (
     <div className="min-h-screen flex flex-col md:flex-row text-white font-sans">
       {/* Left Pane */}
-      <div className="w-full md:w-1/2 relative flex flex-col justify-center p-10 md:p-16 bg-gradient-to-br from-[#3b0d18] to-[#0a0204] min-h-[40vh] md:min-h-screen">
-        <div className="absolute top-8 left-8 flex items-center gap-2">
+      <div className="w-full md:w-1/2 relative flex flex-col justify-center p-6 pt-20 sm:p-10 md:p-16 bg-gradient-to-br from-[#3b0d18] to-[#0a0204] min-h-[40vh] md:min-h-screen">
+        <div className="absolute top-6 left-6 sm:top-8 sm:left-8 flex items-center gap-2">
           <div className="bg-[#c13024] p-1.5 rounded-lg flex items-center justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
           </div>
@@ -43,7 +43,7 @@ function Register() {
         </div>
 
         <div className="max-w-md">
-          <h1 className="text-6xl font-extrabold mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight break-words">
             Care,<br />clarified.
           </h1>
           <p className="text-gray-400 text-lg leading-relaxed">

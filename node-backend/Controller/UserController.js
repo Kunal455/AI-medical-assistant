@@ -97,14 +97,15 @@ const userLogin = async(req,res)=>{
             }
         );
 
-        const isProduction = process.env.NODE_ENV === "production";
+        const isHttps = req.secure || req.headers["x-forwarded-proto"] === "https";
+        const useCrossSiteSecureCookie = isHttps && process.env.NODE_ENV === "production";
         res.cookie(
             "token",
             token,
             {
                 httpOnly: true,
-                secure: isProduction,
-                sameSite: isProduction ? "none" : "lax"
+                secure: useCrossSiteSecureCookie,
+                sameSite: useCrossSiteSecureCookie ? "none" : "lax"
             }
         );
 
@@ -130,11 +131,12 @@ const userLogin = async(req,res)=>{
 // ================= LOGOUT =================
 
 const userLogout = async(req,res)=>{
-    const isProduction = process.env.NODE_ENV === "production";
+    const isHttps = req.secure || req.headers["x-forwarded-proto"] === "https";
+    const useCrossSiteSecureCookie = isHttps && process.env.NODE_ENV === "production";
     res.clearCookie("token", {
         httpOnly: true,
-        secure: isProduction,
-        sameSite: isProduction ? "none" : "lax"
+        secure: useCrossSiteSecureCookie,
+        sameSite: useCrossSiteSecureCookie ? "none" : "lax"
     });
 
     res.json({
